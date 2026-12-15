@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>CBT ONLINE - JSIT Indonesia Wilayah Lampung</title>
   
-  <!-- FAVICON BARU -->
+  <!-- FAVICON -->
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1GKQVARGxoBCmrcqcN8Z0v6aaPNftPQNG">
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1GKQVARGxoBCmrcqcN8Z0v6aaPNftPQNG">
   
@@ -29,12 +29,12 @@
   <style>
     :root {
       /* EMERALD BLUE & EMERALD GOLD PALETTE */
-      --primary-color: #0369a1;      /* Emerald Blue */
-      --primary-dark: #0c4a6e;       /* Deep Sapphire/Emerald Blue */
-      --primary-light: #e0f2fe;      /* Soft Sky Blue */
-      --gold-color: #d97706;         /* Emerald Gold */
-      --gold-light: #fef3c7;         /* Soft Gold Tint */
-      --gold-bright: #fbbf24;        /* Radiant Gold */
+      --primary-color: #0369a1;
+      --primary-dark: #0c4a6e;
+      --primary-light: #e0f2fe;
+      --gold-color: #d97706;
+      --gold-light: #fef3c7;
+      --gold-bright: #fbbf24;
       
       --bg-body: #f0f6fc;
       --bg-card: #ffffff;
@@ -74,7 +74,7 @@
       -webkit-user-select: none;
     }
 
-    /* HEADER MODERN EMERALD BLUE & GOLD */
+    /* HEADER MODERN */
     .cbt-header {
       background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary-color) 65%, #0284c7 100%);
       color: #ffffff;
@@ -87,7 +87,6 @@
       overflow: hidden;
     }
 
-    /* Aksen Ikon Edukasi Dekoratif di Header */
     .header-edu-watermark {
       position: absolute;
       right: 18%;
@@ -157,10 +156,8 @@
       50% { transform: scale(1.04); }
     }
 
-    /* AKSEN IKON EDUKASI MENGAMBANG DI HALAMAN LOGIN */
-    .edu-floating-bg {
-      position: relative;
-    }
+    /* FLOATING EDUCATION ICONS */
+    .edu-floating-bg { position: relative; }
     .edu-float-icon {
       position: fixed;
       color: var(--primary-color);
@@ -230,6 +227,55 @@
       border-color: var(--primary-color);
       box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.18);
       color: var(--text-main);
+    }
+
+    /* TOP PAGINATION BAR STYLE */
+    .table-pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background-color: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .table-pagination-bar .page-link {
+      border-radius: 8px !important;
+      margin: 0 2px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--primary-color);
+      border-color: var(--border-color);
+      background-color: var(--bg-card);
+      padding: 4px 10px;
+    }
+    .table-pagination-bar .page-item.active .page-link {
+      background: linear-gradient(135deg, var(--primary-color), #0284c7);
+      border-color: var(--gold-color);
+      color: #ffffff;
+    }
+    .table-pagination-bar .page-item.disabled .page-link {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* LIVE PULSE DOT */
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: livePulse 1.5s infinite;
+    }
+    @keyframes livePulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     /* SOAL & OPSI JAWABAN */
@@ -415,6 +461,14 @@
       margin-bottom: 16px;
     }
 
+    /* PRINT BUKTI UJIAN */
+    @media print {
+      body * { visibility: hidden; }
+      #section-hasil, #section-hasil * { visibility: visible; }
+      #section-hasil { position: absolute; left: 0; top: 0; width: 100%; }
+      .no-print { display: none !important; }
+    }
+
     @media (max-width: 991.98px) {
       .guru-sidebar { position: fixed; top: 0; left: -270px; height: 100vh; z-index: 1030; }
       .guru-sidebar.mobile-open { left: 0; }
@@ -448,7 +502,6 @@
 
 <!-- HEADER UTAMA -->
 <header class="cbt-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-  <!-- Aksen Ikon Edukasi Watermark Header -->
   <i class="bi bi-mortarboard-fill header-edu-watermark"></i>
   <i class="bi bi-journal-bookmark-fill header-edu-watermark-2"></i>
 
@@ -540,6 +593,15 @@
               </div>
             </div>
 
+            <!-- INPUT TOKEN UJIAN (MUNCUL JIKA DIAKTIFKAN ADMIN) -->
+            <div id="boxInputTokenSiswa" class="mb-3 d-none">
+              <label class="form-label fw-bold small text-danger"><i class="bi bi-key-fill me-1"></i>Token / PIN Akses Ujian</label>
+              <div class="input-group">
+                <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-shield-lock-fill text-danger"></i></span>
+                <input type="text" id="inputTokenSiswa" class="form-control border-start-0 text-uppercase fw-bold" placeholder="Masukkan kode token dari pengawas">
+              </div>
+            </div>
+
             <div class="row g-2 mb-3">
               <div class="col-6">
                 <div class="p-2 px-3 rounded-3 border text-center" style="background: var(--bg-body);">
@@ -599,7 +661,7 @@
         <div id="examProgressBar" class="progress-bar" role="progressbar" style="width: 0%; background: linear-gradient(90deg, var(--primary-color), var(--gold-color));"></div>
       </div>
       <div class="d-flex justify-content-between mt-1">
-        <small class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-pencil-square me-1"></i>Progres Pengerjaan</small>
+        <small class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-pencil-square me-1"></i>Progres Pengerjaan (Shortcut: A/B/C/D, Panah Kiri/Kanan, R)</small>
         <small class="fw-bold" style="font-size: 0.75rem; color: var(--primary-color);" id="lblProgressText">0 / 0 Terjawab</small>
       </div>
     </div>
@@ -617,7 +679,7 @@
                 <span id="badgeRaguStatus" class="badge bg-warning text-dark d-none"><i class="bi bi-flag-fill me-1"></i>Ditandai Ragu-Ragu</span>
               </div>
               <span class="badge px-2 py-1 small" style="background: var(--primary-light); color: var(--primary-color);">
-                <i class="bi bi-cloud-check-fill me-1"></i> Auto-Save Aktif
+                <i class="bi bi-cloud-check-fill me-1"></i> Auto-Save & Live Sync
               </span>
             </div>
 
@@ -679,7 +741,8 @@
             <i class="bi bi-trophy-fill display-4 text-warning"></i>
           </div>
           <h3 class="fw-extrabold mb-1">Alhamdulillah, Ujian Selesai!</h3>
-          <p class="text-muted small mb-4">Lembar jawaban Anda telah terekam aman di server JSIT Lampung.</p>
+          <p class="text-muted small mb-2">Lembar jawaban Anda telah terekam aman di server JSIT Wilayah Lampung.</p>
+          <div class="badge bg-light text-dark border px-3 py-2 mb-3" id="infoBuktiPeserta">-</div>
           
           <div id="detailNilaiContainer" class="my-3 p-4 rounded-4 border d-none" style="background: var(--bg-body);">
             <span class="text-muted small fw-bold d-block mb-1">SKOR AKHIR ANDA</span>
@@ -694,9 +757,14 @@
             <i class="bi bi-info-circle-fill me-1"></i> Nilai ujian akan diumumkan secara resmi oleh panitia / pengawas.
           </div>
 
-          <button class="btn btn-emerald-gold fw-bold px-4 py-2 mt-3 rounded-pill" onclick="location.reload()">
-            <i class="bi bi-house-door-fill me-1"></i> Kembali ke Beranda
-          </button>
+          <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap no-print">
+            <button class="btn btn-outline-primary fw-bold px-4 py-2 rounded-pill" onclick="window.print()">
+              <i class="bi bi-printer-fill me-1"></i> Cetak Bukti Ujian
+            </button>
+            <button class="btn btn-emerald-gold fw-bold px-4 py-2 rounded-pill" onclick="location.reload()">
+              <i class="bi bi-house-door-fill me-1"></i> Kembali ke Beranda
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -722,6 +790,10 @@
         <button class="sidebar-menu-btn active" onclick="switchTabGuru('rekap', this)">
           <i class="bi bi-bar-chart-fill fs-5"></i>
           <span class="menu-text">Rekap Nilai Realtime</span>
+        </button>
+        <button class="sidebar-menu-btn" onclick="switchTabGuru('live', this)">
+          <i class="bi bi-broadcast fs-5 text-warning"></i>
+          <span class="menu-text">Live Monitor Peserta</span>
         </button>
         <button class="sidebar-menu-btn" onclick="switchTabGuru('banksoal', this)">
           <i class="bi bi-journal-richtext fs-5"></i>
@@ -751,7 +823,7 @@
           <div class="col-12 col-sm-4">
             <div class="stat-card shadow-sm">
               <div>
-                <span class="text-muted small fw-bold d-block">TOTAL PESERTA</span>
+                <span class="text-muted small fw-bold d-block">TOTAL PESERTA SELESAI</span>
                 <h2 id="statTotal" class="fw-extrabold mb-0 mt-1" style="color:var(--primary-color)">0</h2>
               </div>
               <div class="stat-icon" style="background: var(--primary-light); color: var(--primary-color);">
@@ -797,8 +869,11 @@
           </div>
 
           <div class="mb-3">
-            <input type="text" id="searchPesertaInput" class="form-control form-control-sm" style="max-width: 320px;" placeholder="Cari nama peserta atau sekolah/pangkalan..." onkeyup="filterTabelNilai()">
+            <input type="text" id="searchPesertaInput" class="form-control form-control-sm" style="max-width: 340px;" placeholder="Cari nama peserta atau sekolah/pangkalan..." onkeyup="filterTabelNilai()">
           </div>
+
+          <!-- PAGINATION VIEW ATAS TABEL REKAP -->
+          <div id="pagRekapTop" class="table-pagination-bar"></div>
 
           <div class="table-responsive">
             <table class="table table-hover align-middle small" id="tabelNilaiGuru">
@@ -816,6 +891,46 @@
               </thead>
               <tbody id="bodyNilaiGuru">
                 <tr><td colspan="8" class="text-center text-muted py-4">Memuat data dari Firebase...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB BARU: LIVE MONITOR PESERTA AKTIF -->
+      <div id="tabGuruLive" class="d-none">
+        <div class="card-modern p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+              <h5 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                <span class="live-dot"></span> Live Monitor Peserta Sedang Ujian
+              </h5>
+              <p class="text-muted small mb-0">Pantau progres pengerjaan dan pelanggaran peserta secara real-time sebelum mereka menekan Selesai.</p>
+            </div>
+            <button class="btn btn-outline-danger btn-sm fw-bold" onclick="bersihkanLogLive()">
+              <i class="bi bi-eraser-fill me-1"></i> Bersihkan Sesi Macet
+            </button>
+          </div>
+
+          <!-- PAGINATION VIEW ATAS TABEL LIVE -->
+          <div id="pagLiveTop" class="table-pagination-bar"></div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle small" id="tabelLiveMonitor">
+              <thead class="table-light">
+                <tr>
+                  <th>NO</th>
+                  <th>NAMA PESERTA</th>
+                  <th>SEKOLAH / PANGKALAN</th>
+                  <th>POSISI SOAL</th>
+                  <th>PROGRES JAWABAN</th>
+                  <th>PELANGGARAN</th>
+                  <th>AKTIVITAS TERAKHIR</th>
+                  <th class="text-center">AKSI PENGAWAS</th>
+                </tr>
+              </thead>
+              <tbody id="bodyLiveMonitor">
+                <tr><td colspan="8" class="text-center text-muted py-4">Belum ada peserta yang sedang aktif mengerjakan ujian.</td></tr>
               </tbody>
             </table>
           </div>
@@ -858,8 +973,12 @@
         <!-- ARSIP PAKET SOAL -->
         <div class="card-modern p-3 p-md-4 mb-4">
           <h6 class="fw-bold mb-3" style="color: var(--gold-color);"><i class="bi bi-folder2-open me-2"></i>Arsip Paket Soal Tersimpan</h6>
+          
+          <!-- PAGINATION VIEW ATAS TABEL ARSIP PAKET SOAL -->
+          <div id="pagArsipSoalTop" class="table-pagination-bar"></div>
+
           <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle small mb-0">
+            <table class="table table-bordered table-hover align-middle small mb-0" id="tabelArsipPaketSoal">
               <thead class="table-light">
                 <tr>
                   <th>NO</th>
@@ -884,6 +1003,10 @@
       <div id="tabGuruAnalisis" class="d-none">
         <div class="card-modern p-3 p-md-4 mb-4">
           <h6 class="fw-bold mb-3"><i class="bi bi-grid-3x3 text-primary me-2"></i>Matriks Jawaban Peserta Per Nomor</h6>
+          
+          <!-- PAGINATION VIEW ATAS TABEL MATRIKS -->
+          <div id="pagMatriksTop" class="table-pagination-bar"></div>
+
           <div class="table-responsive">
             <table class="table table-bordered table-hover align-middle small text-center" id="tabelMatriksAnalisis">
               <thead class="table-light">
@@ -900,8 +1023,12 @@
 
         <div class="card-modern p-3 p-md-4">
           <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart-line-fill text-warning me-2"></i>Daya Serap & Tingkat Kesukaran Soal</h6>
+          
+          <!-- PAGINATION VIEW ATAS TABEL DAYA SERAP -->
+          <div id="pagStatSoalTop" class="table-pagination-bar"></div>
+
           <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle small">
+            <table class="table table-bordered table-hover align-middle small" id="tabelStatSoalAnalisis">
               <thead class="table-light">
                 <tr>
                   <th class="text-center">NO SOAL</th>
@@ -925,6 +1052,16 @@
           <h5 class="fw-bold mb-4"><i class="bi bi-sliders2 me-2 text-primary"></i>Konfigurasi Sistem & Aturan Ujian</h5>
           
           <form id="formSettingUjian" onsubmit="simpanSettingUjian(event)">
+            <div class="setting-card">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <h6 class="fw-bold mb-1"><i class="bi bi-key-fill me-2 text-warning"></i>Kode Token / PIN Masuk Ujian</h6>
+                  <p class="text-muted small mb-0">Kosongkan jika peserta boleh masuk tanpa token. Isi kode (misal: <b>JSIT26</b>) untuk mengunci akses.</p>
+                </div>
+                <input type="text" id="cfgTokenUjian" class="form-control text-uppercase fw-bold text-center" style="width: 190px;" placeholder="Tanpa Token">
+              </div>
+            </div>
+
             <div class="setting-card">
               <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div>
@@ -1020,8 +1157,12 @@
       <div id="tabGuruArsip" class="d-none">
         <div id="viewDaftarSesiArsip" class="card-modern p-3 p-md-4 mb-4">
           <h6 class="fw-bold mb-3"><i class="bi bi-archive-fill text-warning me-2"></i>Riwayat Arsip Nilai Ujian</h6>
+          
+          <!-- PAGINATION VIEW ATAS TABEL DAFTAR ARSIP -->
+          <div id="pagArsipSesiTop" class="table-pagination-bar"></div>
+
           <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle small">
+            <table class="table table-bordered table-hover align-middle small" id="tabelDaftarSesiArsip">
               <thead class="table-light">
                 <tr>
                   <th>NO</th><th>NAMA SESI / KEGIATAN</th><th>TANGGAL ARSIP</th><th class="text-center">PESERTA</th><th class="text-center">AKSI</th>
@@ -1040,6 +1181,10 @@
             <h6 class="fw-bold text-primary mb-0" id="titleSesiArsipAktif">Detail Arsip</h6>
             <button class="btn btn-primary btn-sm fw-bold" onclick="exportTableToCSV('tabelDetailPesertaArsip', 'Arsip_Nilai_JSIT.csv')"><i class="bi bi-download me-1"></i> Unduh CSV</button>
           </div>
+
+          <!-- PAGINATION VIEW ATAS TABEL DETAIL ARSIP -->
+          <div id="pagDetailArsipTop" class="table-pagination-bar"></div>
+
           <div class="table-responsive">
             <table class="table table-bordered table-hover align-middle small" id="tabelDetailPesertaArsip">
               <thead class="table-light">
@@ -1085,8 +1230,6 @@
           </div>
 
           <h6 class="fw-bold text-primary border-bottom pb-2 mb-3">Pilihan Jawaban & Kunci Benar (Pilih Radio Button)</h6>
-
-          <!-- OPSI A-D -->
           <div id="containerInputOpsiModal"></div>
 
           <div class="d-flex justify-content-end gap-2 mt-4">
@@ -1175,7 +1318,90 @@
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
-  // STATE APLIKASI
+  // --- UNIVERSAL TOP-TABLE PAGINATION ENGINE ---
+  const tablePagState = {};
+
+  function applyTopPagination(tbodyId, pagContainerId, customPageSize = null) {
+    const tbody = document.getElementById(tbodyId);
+    const container = document.getElementById(pagContainerId);
+    if (!tbody || !container) return;
+
+    if (!tablePagState[tbodyId]) {
+      tablePagState[tbodyId] = { page: 1, size: 10 };
+    }
+    if (customPageSize !== null) {
+      tablePagState[tbodyId].size = customPageSize;
+      tablePagState[tbodyId].page = 1;
+    }
+
+    const state = tablePagState[tbodyId];
+    const allRows = Array.from(tbody.querySelectorAll('tr'));
+    // Filter baris yang cocok dengan pencarian (tidak ditandai data-filtered-out="true")
+    const validRows = allRows.filter(r => r.dataset.filteredOut !== 'true' && r.cells.length > 1);
+
+    const totalItems = validRows.length;
+    if (totalItems === 0) {
+      container.innerHTML = `<small class="text-muted"><i class="bi bi-table me-1"></i>Menampilkan 0 data</small>`;
+      return;
+    }
+
+    const pageSize = state.size === 'all' ? totalItems : parseInt(state.size);
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const startIdx = (state.page - 1) * pageSize;
+    const endIdx = Math.min(startIdx + pageSize, totalItems);
+
+    // Sembunyikan semua baris dulu, lalu tampilkan yang masuk halaman aktif
+    allRows.forEach(r => { if (r.cells.length > 1) r.style.display = 'none'; });
+    validRows.slice(startIdx, endIdx).forEach(r => { r.style.display = ''; });
+
+    // Render kontrol pagination di bagian atas tabel
+    let pagesHtml = '';
+    const maxBtn = 5;
+    let startPage = Math.max(1, state.page - 2);
+    let endPage = Math.min(totalPages, startPage + maxBtn - 1);
+    if (endPage - startPage < maxBtn - 1) startPage = Math.max(1, endPage - maxBtn + 1);
+
+    for (let p = startPage; p <= endPage; p++) {
+      pagesHtml += `<li class="page-item ${p === state.page ? 'active' : ''}">
+        <button class="page-link" onclick="goTablePage('${tbodyId}', '${pagContainerId}', ${p})">${p}</button>
+      </li>`;
+    }
+
+    container.innerHTML = `
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="small text-muted fw-semibold">Tampilkan</span>
+        <select class="form-select form-select-sm py-1 px-2" style="width: auto; border-radius: 8px;" onchange="applyTopPagination('${tbodyId}', '${pagContainerId}', this.value)">
+          <option value="5" ${state.size == 5 ? 'selected' : ''}>5</option>
+          <option value="10" ${state.size == 10 ? 'selected' : ''}>10</option>
+          <option value="25" ${state.size == 25 ? 'selected' : ''}>25</option>
+          <option value="50" ${state.size == 50 ? 'selected' : ''}>50</option>
+          <option value="all" ${state.size == 'all' ? 'selected' : ''}>Semua</option>
+        </select>
+        <span class="small text-muted">Menampilkan <b>${startIdx + 1}–${endIdx}</b> dari <b>${totalItems}</b> data</span>
+      </div>
+      <nav aria-label="Navigasi Halaman Tabel">
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item ${state.page <= 1 ? 'disabled' : ''}">
+            <button class="page-link" onclick="goTablePage('${tbodyId}', '${pagContainerId}', ${state.page - 1})"><i class="bi bi-chevron-left"></i></button>
+          </li>
+          ${pagesHtml}
+          <li class="page-item ${state.page >= totalPages ? 'disabled' : ''}">
+            <button class="page-link" onclick="goTablePage('${tbodyId}', '${pagContainerId}', ${state.page + 1})"><i class="bi bi-chevron-right"></i></button>
+          </li>
+        </ul>
+      </nav>
+    `;
+  }
+
+  function goTablePage(tbodyId, pagContainerId, newPage) {
+    if (!tablePagState[tbodyId]) return;
+    tablePagState[tbodyId].page = newPage;
+    applyTopPagination(tbodyId, pagContainerId);
+  }
+
+  // --- STATE APLIKASI ---
   let bankSoal = [
     {
       soal: "Tujuan utama Pendidikan dan Pelatihan Instruktur Muda (PPIM) Sako Pramuka SIT adalah menyiapkan peserta agar mampu...",
@@ -1202,6 +1428,7 @@
   let parsedWordSoal = [];
   let masterSiswaFirebase = [];
   let currentFontSize = 1.05;
+  let activeSessionKey = null;
 
   let tempEditImgSoal = null;
   let tempEditImgOpt = [null, null, null, null];
@@ -1214,7 +1441,8 @@
     batasiSatu: false,
     toleransiTab: 3,
     themeColor: "#0369a1",
-    statusUjian: true
+    statusUjian: true,
+    tokenUjian: ""
   };
 
   // AUDIO SIRENE ANTI-CURANG
@@ -1251,7 +1479,6 @@
     if (alarmInterval) clearInterval(alarmInterval);
   }
 
-  // TEMA GELAP / TERANG
   function toggleDarkMode() {
     const htmlEl = document.documentElement;
     const current = htmlEl.getAttribute('data-bs-theme');
@@ -1281,7 +1508,7 @@
     modalImportWordObj = new bootstrap.Modal(document.getElementById('modalImportWord'));
     modalEditSoalObj = new bootstrap.Modal(document.getElementById('modalEditSoal'));
 
-    // SYNC BANK SOAL DARI FIREBASE
+    // SYNC BANK SOAL
     db.ref('bank_soal').on('value', (snapshot) => {
       let data = snapshot.val();
       if (data && Array.isArray(data)) bankSoal = data;
@@ -1290,7 +1517,7 @@
       renderBankSoalGuru();
     });
 
-    // SYNC CONFIG DARI FIREBASE
+    // SYNC CONFIG
     db.ref('config_ujian').on('value', (snapshot) => {
       let cfg = snapshot.val();
       if (cfg) {
@@ -1302,15 +1529,25 @@
         document.getElementById('cfgAcakJawaban').checked = globalConfig.acakJawaban;
         document.getElementById('cfgBatasiSatu').checked = globalConfig.batasiSatu;
         document.getElementById('cfgToleransiTab').value = globalConfig.toleransiTab || 3;
+        document.getElementById('cfgTokenUjian').value = globalConfig.tokenUjian || '';
 
-        // Jika warna lama masih hijau default (#047857 / #4338ca), pakai Emerald Blue baru (#0369a1)
+        // Tampilkan kolom token di halaman siswa jika token diatur
+        const boxToken = document.getElementById('boxInputTokenSiswa');
+        const inputToken = document.getElementById('inputTokenSiswa');
+        if (globalConfig.tokenUjian && globalConfig.tokenUjian.trim() !== '') {
+          boxToken.classList.remove('d-none');
+          inputToken.required = true;
+        } else {
+          boxToken.classList.add('d-none');
+          inputToken.required = false;
+        }
+
         const activeTheme = (!globalConfig.themeColor || globalConfig.themeColor === "#047857" || globalConfig.themeColor === "#4338ca")
           ? "#0369a1"
           : globalConfig.themeColor;
         document.getElementById('cfgThemeColor').value = activeTheme;
         document.documentElement.style.setProperty('--primary-color', activeTheme);
 
-        // Status Ujian Buka/Tutup
         const isOpen = globalConfig.statusUjian !== false;
         document.getElementById('switchStatusUjian').checked = isOpen;
         document.getElementById('lblStatusUjian').innerText = isOpen ? "Akses Ujian: DIBUKA" : "Akses Ujian: DITUTUP";
@@ -1351,17 +1588,28 @@
         html = `<tr><td colspan="5" class="text-center text-muted">Belum ada paket soal yang diarsipkan.</td></tr>`;
       }
       document.getElementById('bodyArsipPaketSoal').innerHTML = html;
+      applyTopPagination('bodyArsipPaketSoal', 'pagArsipSoalTop');
     });
 
-    // LISTENER ANTI-CURANG
+    // LISTENER ANTI-CURANG & SHORTCUT KEYBOARD
     window.addEventListener("blur", () => { if (isUjianAktif) trigPeringatan(); });
     document.addEventListener("visibilitychange", () => { if (isUjianAktif && document.hidden) trigPeringatan(); });
     document.addEventListener("fullscreenchange", () => { if (isUjianAktif && !document.fullscreenElement) trigPeringatan(); });
     document.addEventListener("keydown", (e) => {
-      if (isUjianAktif && (e.key === "Tab" || e.altKey || e.ctrlKey || e.metaKey || e.key === "F12" || e.key === "PrintScreen")) {
+      if (!isUjianAktif) return;
+      if (e.key === "Tab" || e.altKey || e.ctrlKey || e.metaKey || e.key === "F12" || e.key === "PrintScreen") {
         e.preventDefault();
         trigPeringatan();
+        return;
       }
+      // Shortcut ujian nyaman
+      if (e.key === "ArrowRight") nextSoal();
+      else if (e.key === "ArrowLeft") prevSoal();
+      else if (["a", "A", "1"].includes(e.key)) pilihJawaban(0);
+      else if (["b", "B", "2"].includes(e.key)) pilihJawaban(1);
+      else if (["c", "C", "3"].includes(e.key)) pilihJawaban(2);
+      else if (["d", "D", "4"].includes(e.key)) pilihJawaban(3);
+      else if (["r", "R"].includes(e.key)) toggleRaguSoal();
     });
   });
 
@@ -1401,6 +1649,15 @@
     if (globalConfig.statusUjian === false) {
       Swal.fire({ icon: 'error', title: 'Ujian Ditutup', text: 'Sesi ujian belum dibuka oleh panitia.' });
       return;
+    }
+
+    // Validasi Token jika aktif
+    if (globalConfig.tokenUjian && globalConfig.tokenUjian.trim() !== '') {
+      const inputTok = document.getElementById('inputTokenSiswa').value.trim().toUpperCase();
+      if (inputTok !== globalConfig.tokenUjian.trim().toUpperCase()) {
+        Swal.fire({ icon: 'error', title: 'Token Salah!', text: 'Kode Token / PIN ujian yang Anda masukkan tidak sesuai.' });
+        return;
+      }
     }
 
     const nama = document.getElementById('namaSiswa').value.trim();
@@ -1482,11 +1739,42 @@
     document.getElementById('section-ujian').classList.remove('d-none');
     document.getElementById('headerTimer').classList.remove('d-none');
 
+    // Daftarkan sesi ke Live Monitor Firebase & dengarkan perintah Kirim Paksa Admin
+    const liveRef = db.ref('sesi_aktif').push();
+    activeSessionKey = liveRef.key;
+    liveRef.onDisconnect().remove();
+    updateLivePresence();
+
+    liveRef.child('forceSubmit').on('value', (snap) => {
+      if (snap.val() === true && isUjianAktif) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Ujian Diakhiri Pengawas',
+          text: 'Pengawas ruangan telah mengirim paksa lembar jawaban Anda.',
+          timer: 2200,
+          showConfirmButton: false
+        }).then(() => kirimJawaban());
+      }
+    });
+
     sisaWaktu = (globalConfig.durasi || 60) * 60;
     renderNavigasi();
     tampilkanSoal(0);
     updateProgressBar();
     startTimer();
+  }
+
+  function updateLivePresence() {
+    if (!activeSessionKey || !isUjianAktif) return;
+    const terjawab = jawabanSiswa.filter(j => j !== null).length;
+    db.ref('sesi_aktif/' + activeSessionKey).update({
+      nama: document.getElementById('namaSiswa').value.trim(),
+      kelas: document.getElementById('kelasSiswa').value.trim(),
+      soalKe: currentIndex + 1,
+      terjawab: `${terjawab} / ${activeExamSoal.length}`,
+      pelanggaran: jumlahPelanggaran,
+      lastPing: new Date().toLocaleTimeString('id-ID')
+    });
   }
 
   function tampilkanSoal(idx) {
@@ -1528,9 +1816,11 @@
     document.getElementById('btnPrev').disabled = (idx === 0);
     document.getElementById('btnNext').disabled = (idx === activeExamSoal.length - 1);
     updateNavigasiUI();
+    updateLivePresence();
   }
 
   function pilihJawaban(pIdx) {
+    if (!activeExamSoal[currentIndex] || pIdx >= activeExamSoal[currentIndex].pilihan.length) return;
     jawabanSiswa[currentIndex] = pIdx;
     simpanBackupLokal();
     tampilkanSoal(currentIndex);
@@ -1603,6 +1893,7 @@
   function trigPeringatan() {
     if (!isUjianAktif) return;
     jumlahPelanggaran++;
+    updateLivePresence();
     let max = globalConfig.toleransiTab || 3;
     let sisa = max - jumlahPelanggaran;
     document.getElementById('cheatOverlay').classList.remove('d-none');
@@ -1653,6 +1944,11 @@
     clearInterval(timerInterval);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
 
+    if (activeSessionKey) {
+      db.ref('sesi_aktif/' + activeSessionKey).remove();
+      activeSessionKey = null;
+    }
+
     let nama = document.getElementById('namaSiswa').value.trim();
     let kelas = document.getElementById('kelasSiswa').value.trim();
 
@@ -1673,6 +1969,7 @@
 
     let totalSoalAktif = activeExamSoal.length;
     let nilai = totalSoalAktif > 0 ? Math.round((benar / totalSoalAktif) * 100) : 0;
+    const waktuSelesai = new Date().toLocaleString("id-ID");
 
     Swal.fire({ title: 'Menyimpan hasil ujian...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
@@ -1683,7 +1980,7 @@
       nilai: nilai,
       benar: `${benar} / ${totalSoalAktif}`,
       pelanggaran: `${jumlahPelanggaran} Kali`,
-      waktu: new Date().toLocaleString("id-ID"),
+      waktu: waktuSelesai,
       rincian: rincianJawaban
     }, () => {
       Swal.close();
@@ -1691,6 +1988,7 @@
       document.getElementById('section-ujian').classList.add('d-none');
       document.getElementById('headerTimer').classList.add('d-none');
       document.getElementById('section-hasil').classList.remove('d-none');
+      document.getElementById('infoBuktiPeserta').innerText = `${nama} • ${kelas} • ${waktuSelesai}`;
 
       if (globalConfig.tampilHasil) {
         document.getElementById('detailNilaiContainer').classList.remove('d-none');
@@ -1719,7 +2017,7 @@
     document.querySelectorAll('.sidebar-menu-btn').forEach(el => el.classList.remove('active'));
     if (btnElem) btnElem.classList.add('active');
 
-    ['tabGuruRekap', 'tabGuruAnalisis', 'tabGuruSetting', 'tabGuruArsip', 'tabGuruBankSoal'].forEach(id => {
+    ['tabGuruRekap', 'tabGuruLive', 'tabGuruAnalisis', 'tabGuruSetting', 'tabGuruArsip', 'tabGuruBankSoal'].forEach(id => {
       document.getElementById(id).classList.add('d-none');
     });
 
@@ -1731,6 +2029,9 @@
     if (tab === 'rekap') {
       document.getElementById('tabGuruRekap').classList.remove('d-none');
       loadRekapFirebase();
+    } else if (tab === 'live') {
+      document.getElementById('tabGuruLive').classList.remove('d-none');
+      loadLiveMonitorFirebase();
     } else if (tab === 'analisis') {
       document.getElementById('tabGuruAnalisis').classList.remove('d-none');
       renderMenuAnalisisSoal();
@@ -1804,6 +2105,7 @@
         html = '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada data nilai masuk.</td></tr>';
       }
       document.getElementById('bodyNilaiGuru').innerHTML = html;
+      filterTabelNilai();
     });
   }
 
@@ -1811,8 +2113,64 @@
     const filter = document.getElementById('searchPesertaInput').value.toLowerCase();
     const rows = document.querySelectorAll('#bodyNilaiGuru tr');
     rows.forEach(row => {
+      if (row.cells.length <= 1) return;
       const text = row.innerText.toLowerCase();
-      row.style.display = text.includes(filter) ? '' : 'none';
+      row.dataset.filteredOut = text.includes(filter) ? 'false' : 'true';
+    });
+    if (tablePagState['bodyNilaiGuru']) tablePagState['bodyNilaiGuru'].page = 1;
+    applyTopPagination('bodyNilaiGuru', 'pagRekapTop');
+  }
+
+  // LIVE MONITOR ADMIN
+  function loadLiveMonitorFirebase() {
+    db.ref('sesi_aktif').on('value', (snapshot) => {
+      let data = snapshot.val();
+      let html = '';
+      let no = 1;
+      if (data) {
+        Object.keys(data).forEach(k => {
+          let s = data[k];
+          html += `<tr>
+            <td>${no++}</td>
+            <td class="fw-bold"><span class="live-dot me-2"></span>${s.nama || '-'}</td>
+            <td>${s.kelas || '-'}</td>
+            <td><span class="badge bg-primary">Soal No. ${s.soalKe || 1}</span></td>
+            <td class="fw-bold text-success">${s.terjawab || '0'}</td>
+            <td><span class="badge ${s.pelanggaran > 0 ? 'bg-danger' : 'bg-secondary'}">${s.pelanggaran || 0} Kali</span></td>
+            <td class="text-muted">${s.lastPing || '-'}</td>
+            <td class="text-center">
+              <button class="btn btn-warning btn-sm fw-bold text-dark" onclick="kirimPaksaPeserta('${k}', '${s.nama}')">
+                <i class="bi bi-stop-circle-fill me-1"></i> Kirim Paksa
+              </button>
+            </td>
+          </tr>`;
+        });
+      } else {
+        html = '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada peserta yang sedang aktif mengerjakan ujian.</td></tr>';
+      }
+      document.getElementById('bodyLiveMonitor').innerHTML = html;
+      applyTopPagination('bodyLiveMonitor', 'pagLiveTop');
+    });
+  }
+
+  function kirimPaksaPeserta(key, nama) {
+    Swal.fire({
+      title: `Kirim Paksa Ujian ${nama}?`,
+      text: 'Perangkat peserta akan otomatis mengakhiri ujian dan mengirim jawabannya saat ini.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d97706',
+      confirmButtonText: 'Ya, Kirim Paksa'
+    }).then((res) => {
+      if (res.isConfirmed) {
+        db.ref('sesi_aktif/' + key + '/forceSubmit').set(true);
+      }
+    });
+  }
+
+  function bersihkanLogLive() {
+    db.ref('sesi_aktif').remove(() => {
+      Swal.fire({ icon: 'success', title: 'Sesi Dibersihkan', timer: 1300, showConfirmButton: false });
     });
   }
 
@@ -1853,7 +2211,8 @@
       batasiSatu: document.getElementById('cfgBatasiSatu').checked,
       toleransiTab: parseInt(document.getElementById('cfgToleransiTab').value),
       themeColor: themeVal,
-      statusUjian: document.getElementById('switchStatusUjian').checked
+      statusUjian: document.getElementById('switchStatusUjian').checked,
+      tokenUjian: document.getElementById('cfgTokenUjian').value.trim().toUpperCase()
     };
 
     document.documentElement.style.setProperty('--primary-color', themeVal);
@@ -2136,6 +2495,7 @@
         html = '<tr><td colspan="5" class="text-center text-muted">Belum ada arsip nilai.</td></tr>';
       }
       document.getElementById('bodyDaftarSesiArsip').innerHTML = html;
+      applyTopPagination('bodyDaftarSesiArsip', 'pagArsipSesiTop');
     });
   }
 
@@ -2162,6 +2522,7 @@
       document.getElementById('bodyArsipNilai').innerHTML = html;
       document.getElementById('viewDaftarSesiArsip').classList.add('d-none');
       document.getElementById('viewDetailSesiArsip').classList.remove('d-none');
+      applyTopPagination('bodyArsipNilai', 'pagDetailArsipTop');
     });
   }
 
@@ -2171,7 +2532,11 @@
   }
 
   function renderMenuAnalisisSoal() {
-    if (masterSiswaFirebase.length === 0) return;
+    if (masterSiswaFirebase.length === 0) {
+      applyTopPagination('bodyMatriksAnalisis', 'pagMatriksTop');
+      applyTopPagination('bodyStatSoalAnalisis', 'pagStatSoalTop');
+      return;
+    }
     let maxSoal = bankSoal.filter(s => s.isAktif !== false).length;
 
     let headHtml = `<th>NO</th><th>NAMA PESERTA</th><th>SEKOLAH</th><th>SKOR</th>`;
@@ -2202,6 +2567,7 @@
       bodyHtml += `</tr>`;
     });
     document.getElementById('bodyMatriksAnalisis').innerHTML = bodyHtml;
+    applyTopPagination('bodyMatriksAnalisis', 'pagMatriksTop');
 
     let statHtml = '';
     for (let i = 1; i <= maxSoal; i++) {
@@ -2217,6 +2583,7 @@
       </tr>`;
     }
     document.getElementById('bodyStatSoalAnalisis').innerHTML = statHtml;
+    applyTopPagination('bodyStatSoalAnalisis', 'pagStatSoalTop');
   }
 
   // --- IMPORT WORD ---
@@ -2297,7 +2664,7 @@
     });
   }
 
-  // --- EXPORT CSV ---
+  // --- EXPORT CSV (MENGEKSPOR SELURUH DATA MESKI TER-PAGINASI) ---
   function exportTableToCSV(tableId, filename) {
     let table = document.getElementById(tableId);
     let rows = table.querySelectorAll("tr");
