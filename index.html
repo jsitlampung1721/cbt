@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>CBT ONLINE - JSIT Indonesia Wilayah Lampung</title>
   
-  <!-- FAVICON -->
-  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1tcGKStRpQVCexhLIF4koMJq2waDHoPnn">
+  <!-- FAVICON BARU -->
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1GKQVARGxoBCmrcqcN8Z0v6aaPNftPQNG">
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1GKQVARGxoBCmrcqcN8Z0v6aaPNftPQNG">
   
   <!-- GOOGLE FONTS: PLUS JAKARTA SANS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,37 +28,45 @@
 
   <style>
     :root {
-      --primary-color: #047857; /* Zamrud JSIT */
-      --primary-dark: #065f46;
-      --primary-light: #d1fae5;
-      --accent-color: #f59e0b; /* Emas/Pramuka */
-      --bg-body: #f1f5f9;
+      /* EMERALD BLUE & EMERALD GOLD PALETTE */
+      --primary-color: #0369a1;      /* Emerald Blue */
+      --primary-dark: #0c4a6e;       /* Deep Sapphire/Emerald Blue */
+      --primary-light: #e0f2fe;      /* Soft Sky Blue */
+      --gold-color: #d97706;         /* Emerald Gold */
+      --gold-light: #fef3c7;         /* Soft Gold Tint */
+      --gold-bright: #fbbf24;        /* Radiant Gold */
+      
+      --bg-body: #f0f6fc;
       --bg-card: #ffffff;
       --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
       --sidebar-width: 265px;
       --sidebar-collapsed-width: 74px;
       --exam-font-size: 1.05rem;
     }
 
     [data-bs-theme="dark"] {
-      --bg-body: #0b1120;
-      --bg-card: #1e293b;
+      --bg-body: #070d19;
+      --bg-card: #111c33;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-color: #334155;
-      --primary-light: rgba(4, 120, 87, 0.25);
+      --border-color: #1e293b;
+      --primary-light: rgba(3, 105, 161, 0.28);
+      --gold-light: rgba(217, 119, 6, 0.22);
     }
 
     * { box-sizing: border-box; }
 
     body {
       background-color: var(--bg-body);
+      background-image: radial-gradient(rgba(3, 105, 161, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     body.exam-mode-active {
@@ -65,43 +74,81 @@
       -webkit-user-select: none;
     }
 
-    /* HEADER MODERN */
+    /* HEADER MODERN EMERALD BLUE & GOLD */
     .cbt-header {
-      background: linear-gradient(135deg, var(--primary-color) 0%, #064e3b 100%);
+      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary-color) 65%, #0284c7 100%);
       color: #ffffff;
       padding: 12px 20px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      border-bottom: 3px solid var(--gold-bright);
+      box-shadow: 0 6px 24px rgba(3, 105, 161, 0.22);
       position: sticky;
       top: 0;
       z-index: 1020;
+      overflow: hidden;
+    }
+
+    /* Aksen Ikon Edukasi Dekoratif di Header */
+    .header-edu-watermark {
+      position: absolute;
+      right: 18%;
+      top: -12px;
+      font-size: 4.5rem;
+      color: rgba(251, 191, 36, 0.12);
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+    .header-edu-watermark-2 {
+      position: absolute;
+      left: 38%;
+      bottom: -18px;
+      font-size: 3.6rem;
+      color: rgba(255, 255, 255, 0.08);
+      transform: rotate(12deg);
+      pointer-events: none;
     }
 
     .brand-logo-box {
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 12px;
-      padding: 5px 10px;
+      background: #ffffff;
+      border: 2px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 4px 10px;
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .badge-edu-pill {
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .timer-pill {
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(12, 74, 110, 0.75);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 6px 14px;
+      border: 1.5px solid var(--gold-bright);
+      padding: 6px 15px;
       border-radius: 50px;
-      font-weight: 700;
+      font-weight: 800;
       color: #fde047;
       font-size: 0.95rem;
       letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
     }
     .timer-pill.danger-time {
       background: #dc2626;
+      border-color: #ffffff;
       color: #fff;
       animation: pulseTimer 1s infinite;
     }
@@ -110,39 +157,85 @@
       50% { transform: scale(1.04); }
     }
 
+    /* AKSEN IKON EDUKASI MENGAMBANG DI HALAMAN LOGIN */
+    .edu-floating-bg {
+      position: relative;
+    }
+    .edu-float-icon {
+      position: fixed;
+      color: var(--primary-color);
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+    [data-bs-theme="dark"] .edu-float-icon {
+      color: var(--gold-bright);
+      opacity: 0.07;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+
     /* CARDS & INPUTS */
     .card-modern {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(3, 105, 161, 0.06);
+      position: relative;
+      z-index: 1;
     }
 
     .hero-login-card {
-      border-top: 5px solid var(--primary-color);
-      position: relative;
-      overflow: hidden;
+      border-top: 5px solid var(--gold-color);
+      box-shadow: 0 16px 40px rgba(3, 105, 161, 0.12);
+    }
+
+    .logo-halo-ring {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, var(--primary-light), var(--gold-light));
+      border: 2px solid rgba(217, 119, 6, 0.35);
+      box-shadow: 0 8px 20px rgba(3, 105, 161, 0.12);
+    }
+
+    .btn-emerald-gold {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #0284c7 100%);
+      border: none;
+      border-bottom: 3px solid var(--gold-color);
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .btn-emerald-gold:hover {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(3, 105, 161, 0.28);
     }
 
     .form-control, .form-select {
       background-color: var(--bg-body);
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
       color: var(--text-main);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 14px;
     }
     .form-control:focus, .form-select:focus {
       background-color: var(--bg-card);
       border-color: var(--primary-color);
-      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.18);
+      box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.18);
       color: var(--text-main);
     }
 
     /* SOAL & OPSI JAWABAN */
     .soal-text-area {
       font-size: var(--exam-font-size);
-      line-height: 1.7;
+      line-height: 1.75;
       color: var(--text-main);
     }
 
@@ -154,7 +247,7 @@
       margin-bottom: 12px;
       border: 1.5px solid var(--border-color);
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
       transition: all 0.18s ease;
       background-color: var(--bg-card);
@@ -164,30 +257,30 @@
     .option-card:hover {
       border-color: var(--primary-color);
       background-color: var(--primary-light);
-      transform: translateY(-1px);
+      transform: translateX(3px);
     }
     .option-card.selected {
-      background-color: var(--primary-color);
+      background: linear-gradient(135deg, var(--primary-color) 0%, #0284c7 100%);
       color: #ffffff;
-      border-color: var(--primary-color);
-      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+      border-color: var(--gold-bright);
+      box-shadow: 0 6px 16px rgba(3, 105, 161, 0.25);
     }
     .option-badge {
-      min-width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--bg-body);
-      color: var(--text-main);
-      font-weight: 700;
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-color);
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       flex-shrink: 0;
     }
     .option-card.selected .option-badge {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      background: var(--gold-bright);
+      color: #0f172a;
     }
 
     /* NAVIGASI NOMOR SOAL */
@@ -211,25 +304,24 @@
       transition: all 0.15s ease;
     }
     .box-nomor:hover { border-color: var(--primary-color); }
-    .box-nomor.terjawab { background-color: #10b981; color: #fff; border-color: #10b981; }
-    .box-nomor.ragu { background-color: #f59e0b; color: #fff; border-color: #f59e0b; }
+    .box-nomor.terjawab { background-color: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+    .box-nomor.ragu { background-color: var(--gold-color); color: #fff; border-color: var(--gold-color); }
     .box-nomor.active {
-      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.35);
-      border-color: var(--primary-color);
-      transform: scale(1.06);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.45);
+      border-color: var(--gold-color);
+      transform: scale(1.07);
     }
 
     /* STAT CARD GURU */
     .stat-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
+      border-left: 5px solid var(--primary-color);
       border-radius: 16px;
       padding: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: relative;
-      overflow: hidden;
     }
     .stat-icon {
       width: 52px;
@@ -242,10 +334,10 @@
     }
 
     /* SIDEBAR GURU */
-    .guru-wrapper { display: flex; width: 100%; min-height: calc(100vh - 68px); position: relative; }
+    .guru-wrapper { display: flex; width: 100%; min-height: calc(100vh - 70px); position: relative; }
     .guru-sidebar {
       width: var(--sidebar-width);
-      background: #0f172a;
+      background: linear-gradient(180deg, #082f49 0%, #0f172a 100%);
       color: #cbd5e1;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
@@ -260,7 +352,7 @@
     
     .guru-sidebar .sidebar-header {
       padding: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -273,18 +365,18 @@
       padding: 13px 20px;
       border: none;
       background: transparent;
-      color: #94a3b8;
+      color: #bae6fd;
       font-weight: 600;
       font-size: 0.92rem;
       border-left: 4px solid transparent;
       transition: all 0.2s;
       text-align: left;
     }
-    .guru-sidebar .sidebar-menu-btn:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
+    .guru-sidebar .sidebar-menu-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
     .guru-sidebar .sidebar-menu-btn.active {
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border-left-color: #10b981;
+      background: rgba(217, 119, 6, 0.22);
+      color: #fde68a;
+      border-left-color: var(--gold-bright);
     }
     .guru-content { flex-grow: 1; padding: 24px; width: 100%; overflow-x: hidden; }
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1010; backdrop-filter: blur(2px); }
@@ -333,6 +425,12 @@
 </head>
 <body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
 
+<!-- DEKORASI IKON EDUKASI MENGAMBANG -->
+<i class="bi bi-mortarboard-fill edu-float-icon" style="top: 16%; left: 7%; font-size: 5rem;"></i>
+<i class="bi bi-book-half edu-float-icon" style="bottom: 14%; left: 10%; font-size: 4.5rem; animation-delay: 1.5s;"></i>
+<i class="bi bi-award-fill edu-float-icon" style="top: 22%; right: 8%; font-size: 5.2rem; animation-delay: 2.5s;"></i>
+<i class="bi bi-lightbulb-fill edu-float-icon" style="bottom: 16%; right: 9%; font-size: 4.2rem; animation-delay: 3.5s;"></i>
+
 <!-- OVERLAY PERINGATAN KECURANGAN -->
 <div id="cheatOverlay" class="d-none">
   <div class="bg-white text-danger rounded-circle d-flex align-items-center justify-content-center mb-3 shadow-lg" style="width:90px; height:90px;">
@@ -350,24 +448,33 @@
 
 <!-- HEADER UTAMA -->
 <header class="cbt-header d-flex justify-content-between align-items-center flex-wrap gap-2">
-  <div class="d-flex align-items-center gap-2 gap-sm-3">
+  <!-- Aksen Ikon Edukasi Watermark Header -->
+  <i class="bi bi-mortarboard-fill header-edu-watermark"></i>
+  <i class="bi bi-journal-bookmark-fill header-edu-watermark-2"></i>
+
+  <div class="d-flex align-items-center gap-2 gap-sm-3 position-relative z-1">
     <button id="btnToggleSidebar" class="btn btn-outline-light btn-sm d-none rounded-3" onclick="toggleGuruSidebar()" aria-label="Menu">
       <i class="bi bi-list fs-5"></i>
     </button>
     <div class="brand-logo-box">
-      <img src="https://lh3.googleusercontent.com/d/1tcGKStRpQVCexhLIF4koMJq2waDHoPnn" alt="Logo JSIT" style="height: 30px; width: auto; object-fit: contain;">
+      <img src="https://lh3.googleusercontent.com/d/1GKQVARGxoBCmrcqcN8Z0v6aaPNftPQNG" alt="Logo JSIT Lampung" style="height: 32px; width: auto; object-fit: contain;">
       <span class="fw-extrabold" style="color:var(--primary-color); font-size:0.95rem; letter-spacing:0.5px;">CBT</span>
     </div>
     <div>
-      <h6 class="fw-bold mb-0 text-white" style="font-size: 0.98rem;">JSIT INDONESIA WILAYAH LAMPUNG</h6>
-      <small class="text-white-50 d-block" style="font-size:0.74rem;">Computer-Based Test • Sako Pramuka SIT Lampung</small>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <h6 class="fw-bold mb-0 text-white" style="font-size: 0.98rem;">JSIT INDONESIA WILAYAH LAMPUNG</h6>
+        <span class="badge-edu-pill d-none d-md-inline-flex"><i class="bi bi-mortarboard-fill"></i> Smart Exam</span>
+      </div>
+      <small class="text-white-50 d-block" style="font-size:0.74rem;">
+        <i class="bi bi-book me-1 text-warning"></i>Computer-Based Test • Sako Pramuka SIT Lampung
+      </small>
     </div>
   </div>
 
-  <div class="d-flex align-items-center gap-2">
+  <div class="d-flex align-items-center gap-2 position-relative z-1">
     <!-- TIMER UJIAN -->
     <div id="headerTimer" class="timer-pill d-none">
-      <i class="bi bi-stopwatch-fill"></i> <span id="timer">60 : 00</span>
+      <i class="bi bi-stopwatch-fill text-warning"></i> <span id="timer">60 : 00</span>
     </div>
 
     <!-- TOGGLE DARK / LIGHT MODE -->
@@ -376,7 +483,7 @@
     </button>
 
     <!-- TOMBOL PANEL ADMIN -->
-    <button id="btnModeGuru" class="btn btn-light btn-sm rounded-3 px-3 fw-bold shadow-sm" style="color: var(--primary-color);" onclick="showModalLogin()">
+    <button id="btnModeGuru" class="btn btn-warning btn-sm rounded-3 px-3 fw-bold text-dark shadow-sm" onclick="showModalLogin()">
       <i class="bi bi-shield-lock-fill me-1"></i> <span class="d-none d-sm-inline">Panel Admin</span>
     </button>
     <button id="btnModeSiswa" class="btn btn-danger btn-sm rounded-3 px-3 fw-bold d-none shadow-sm" onclick="keModeSiswa()">
@@ -385,7 +492,7 @@
   </div>
 </header>
 
-<main class="container-fluid p-0">
+<main class="container-fluid p-0 edu-floating-bg">
 
   <!-- 1. HALAMAN LOGIN / IDENTITAS PESERTA -->
   <section id="section-identitas" class="container py-4">
@@ -401,29 +508,34 @@
 
         <div class="card-modern hero-login-card p-4 p-md-5">
           <div class="text-center mb-4">
-            <div class="d-inline-block p-3 rounded-4 mb-2" style="background: var(--primary-light);">
-              <img src="https://lh3.googleusercontent.com/d/1tcGKStRpQVCexhLIF4koMJq2waDHoPnn" alt="Logo JSIT Lampung" class="img-fluid" style="max-height: 75px;">
+            <div class="logo-halo-ring mb-3">
+              <img src="https://lh3.googleusercontent.com/d/1GKQVARGxoBCmrcqcN8Z0v6aaPNftPQNG" alt="Logo JSIT Lampung" class="img-fluid" style="max-height: 82px;">
             </div>
-            <span class="badge rounded-pill px-3 py-1 mb-2 d-block mx-auto" style="background: var(--primary-light); color: var(--primary-color); width: fit-content; font-weight: 700;">
-              PORTAL UJIAN DIGITAL
-            </span>
-            <h4 class="fw-extrabold mb-1">JSIT Wilayah Lampung</h4>
-            <p class="text-muted small mb-0">KEMBARANAS III • PPIM • Evaluasi Terpadu</p>
+            <div class="d-flex justify-content-center gap-2 mb-2 flex-wrap">
+              <span class="badge rounded-pill px-3 py-1" style="background: var(--primary-light); color: var(--primary-color); font-weight: 700;">
+                <i class="bi bi-mortarboard-fill me-1"></i> PORTAL UJIAN DIGITAL
+              </span>
+              <span class="badge rounded-pill px-3 py-1" style="background: var(--gold-light); color: var(--gold-color); font-weight: 700;">
+                <i class="bi bi-stars me-1"></i> JSIT LAMPUNG
+              </span>
+            </div>
+            <h4 class="fw-extrabold mb-1" style="color: var(--primary-color);">JSIT Wilayah Lampung</h4>
+            <p class="text-muted small mb-0"><i class="bi bi-journal-check me-1 text-warning"></i>KEMBARANAS III • PPIM • Evaluasi Terpadu</p>
           </div>
 
           <form id="formIdentitas" onsubmit="mulaiUjian(event)">
             <div class="mb-3">
-              <label class="form-label fw-bold small">Nama Lengkap Peserta</label>
+              <label class="form-label fw-bold small"><i class="bi bi-person-vcard me-1 text-primary"></i>Nama Lengkap Peserta</label>
               <div class="input-group">
-                <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-person-fill text-muted"></i></span>
+                <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-person-fill text-primary"></i></span>
                 <input type="text" id="namaSiswa" class="form-control border-start-0" required placeholder="Contoh: Ahmad Al-Fatih">
               </div>
             </div>
 
             <div class="mb-3">
-              <label class="form-label fw-bold small">Asal Sekolah / Pangkalan / Sangga</label>
+              <label class="form-label fw-bold small"><i class="bi bi-bank me-1 text-warning"></i>Asal Sekolah / Pangkalan / Sangga</label>
               <div class="input-group">
-                <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-building-fill text-muted"></i></span>
+                <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-building-fill text-warning"></i></span>
                 <input type="text" id="kelasSiswa" class="form-control border-start-0" required placeholder="Contoh: SDIT Permata Bunda">
               </div>
             </div>
@@ -431,33 +543,33 @@
             <div class="row g-2 mb-3">
               <div class="col-6">
                 <div class="p-2 px-3 rounded-3 border text-center" style="background: var(--bg-body);">
-                  <small class="text-muted d-block" style="font-size: 0.72rem;">DURASI WAKTU</small>
-                  <span class="fw-bold text-primary"><i class="bi bi-clock me-1"></i><span id="textDurasiInformasi">60</span> Menit</span>
+                  <small class="text-muted d-block" style="font-size: 0.72rem;"><i class="bi bi-hourglass-split text-primary me-1"></i>DURASI WAKTU</small>
+                  <span class="fw-extrabold" style="color: var(--primary-color);"><span id="textDurasiInformasi">60</span> Menit</span>
                 </div>
               </div>
               <div class="col-6">
                 <div class="p-2 px-3 rounded-3 border text-center" style="background: var(--bg-body);">
-                  <small class="text-muted d-block" style="font-size: 0.72rem;">JUMLAH SOAL</small>
-                  <span class="fw-bold text-success"><i class="bi bi-file-text me-1"></i><span id="textJumlahSoalInfo">-</span> Butir</span>
+                  <small class="text-muted d-block" style="font-size: 0.72rem;"><i class="bi bi-card-checklist text-warning me-1"></i>JUMLAH SOAL</small>
+                  <span class="fw-extrabold" style="color: var(--gold-color);"><span id="textJumlahSoalInfo">-</span> Butir</span>
                 </div>
               </div>
             </div>
 
-            <div class="alert alert-warning py-2 px-3 rounded-3 small mb-4 d-flex align-items-start gap-2 border-0">
-              <i class="bi bi-shield-fill-check fs-5 text-warning mt-1"></i>
+            <div class="p-3 rounded-3 small mb-4 d-flex align-items-start gap-2" style="background: var(--gold-light); border: 1px solid rgba(217, 119, 6, 0.35); color: var(--text-main);">
+              <i class="bi bi-shield-fill-check fs-5 mt-1" style="color: var(--gold-color);"></i>
               <div>
-                <strong>Mode Ujian Terproteksi:</strong> Aplikasi akan masuk ke layar penuh. Dilarang membuka tab lain atau menekan tombol kembali selama ujian berlangsung.
+                <strong>Mode Ujian Terproteksi:</strong> Aplikasi otomatis masuk ke layar penuh. Dilarang keluar tab atau membuka aplikasi lain selama ujian.
               </div>
             </div>
 
-            <button type="submit" id="btnMulai" class="btn w-100 py-3 fw-bold text-white rounded-3 shadow" style="background:var(--primary-color); font-size: 1rem;">
-              <i class="bi bi-play-circle-fill me-2"></i> Mulai Mengerjakan Sekarang
+            <button type="submit" id="btnMulai" class="btn btn-emerald-gold w-100 py-3 fw-bold rounded-3 shadow" style="font-size: 1rem;">
+              <i class="bi bi-rocket-takeoff-fill me-2 text-warning"></i> Mulai Mengerjakan Ujian
             </button>
           </form>
         </div>
 
         <div class="text-center mt-3">
-          <small class="text-muted"><i class="bi bi-cloud-check-fill text-success me-1"></i> Firebase Realtime Sync Ready • JSIT Lampung</small>
+          <small class="text-muted"><i class="bi bi-cloud-check-fill text-primary me-1"></i> Terintegrasi Firebase Realtime • JSIT Indonesia Wilayah Lampung</small>
         </div>
       </div>
     </div>
@@ -467,11 +579,12 @@
   <section id="section-ujian" class="container py-3 py-md-4 d-none">
     <!-- PROGRESS BAR UJIAN -->
     <div class="card-modern p-3 mb-3">
-      <div class="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-2">
-        <div class="small fw-bold">
-          <i class="bi bi-person-badge me-1 text-primary"></i> <span id="lblPesertaAktif">-</span>
-          <span class="text-muted mx-1">|</span>
-          <span class="text-muted" id="lblKelasAktif">-</span>
+      <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+        <div class="small fw-bold d-flex align-items-center gap-2">
+          <span class="badge rounded-pill" style="background: var(--primary-light); color: var(--primary-color);">
+            <i class="bi bi-mortarboard-fill me-1"></i><span id="lblPesertaAktif">-</span>
+          </span>
+          <span class="text-muted small"><i class="bi bi-building me-1"></i><span id="lblKelasAktif">-</span></span>
         </div>
         <div class="d-flex align-items-center gap-2">
           <span class="small text-muted d-none d-sm-inline">Ukuran Teks:</span>
@@ -482,12 +595,12 @@
           </div>
         </div>
       </div>
-      <div class="progress" style="height: 8px; border-radius: 10px;">
-        <div id="examProgressBar" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+      <div class="progress" style="height: 9px; border-radius: 10px;">
+        <div id="examProgressBar" class="progress-bar" role="progressbar" style="width: 0%; background: linear-gradient(90deg, var(--primary-color), var(--gold-color));"></div>
       </div>
       <div class="d-flex justify-content-between mt-1">
-        <small class="text-muted" style="font-size: 0.75rem;">Progres Pengerjaan</small>
-        <small class="fw-bold text-success" style="font-size: 0.75rem;" id="lblProgressText">0 / 0 Terjawab</small>
+        <small class="text-muted" style="font-size: 0.75rem;"><i class="bi bi-pencil-square me-1"></i>Progres Pengerjaan</small>
+        <small class="fw-bold" style="font-size: 0.75rem; color: var(--primary-color);" id="lblProgressText">0 / 0 Terjawab</small>
       </div>
     </div>
 
@@ -498,11 +611,13 @@
           <div>
             <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom flex-wrap gap-2">
               <div class="d-flex align-items-center gap-2">
-                <span class="badge px-3 py-2 rounded-3 fs-6" style="background: var(--primary-color);">Soal No. <span id="noSoalTitle">1</span></span>
+                <span class="badge px-3 py-2 rounded-3 fs-6" style="background: var(--primary-color); border-bottom: 2px solid var(--gold-bright);">
+                  <i class="bi bi-journal-text me-1 text-warning"></i>Soal No. <span id="noSoalTitle">1</span>
+                </span>
                 <span id="badgeRaguStatus" class="badge bg-warning text-dark d-none"><i class="bi bi-flag-fill me-1"></i>Ditandai Ragu-Ragu</span>
               </div>
-              <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small">
-                <i class="bi bi-cloud-arrow-up-fill me-1"></i> Auto-Save Aktif
+              <span class="badge px-2 py-1 small" style="background: var(--primary-light); color: var(--primary-color);">
+                <i class="bi bi-cloud-check-fill me-1"></i> Auto-Save Aktif
               </span>
             </div>
 
@@ -524,7 +639,7 @@
               <i class="bi bi-flag-fill me-1"></i> Ragu-Ragu
             </button>
 
-            <button class="btn text-white px-4 fw-bold rounded-3" id="btnNext" onclick="nextSoal()" style="background:var(--primary-color)">
+            <button class="btn btn-emerald-gold px-4 fw-bold rounded-3" id="btnNext" onclick="nextSoal()">
               Berikutnya <i class="bi bi-arrow-right ms-1"></i>
             </button>
           </div>
@@ -535,14 +650,15 @@
       <div class="col-12 col-lg-4">
         <div class="card-modern p-3 p-md-4">
           <h6 class="fw-bold mb-3 d-flex align-items-center justify-content-between">
-            <span><i class="bi bi-grid-3x3-gap-fill me-2 text-primary"></i>Navigasi Nomor</span>
+            <span><i class="bi bi-grid-3x3-gap-fill me-2" style="color: var(--primary-color);"></i>Navigasi Nomor Soal</span>
+            <i class="bi bi-compass text-warning"></i>
           </h6>
           
           <div id="navigasiSoal" class="nav-grid mb-3"></div>
 
           <div class="d-flex justify-content-between small text-muted border-top pt-2 mb-3">
-            <span><i class="bi bi-square-fill text-success me-1"></i>Dijawab</span>
-            <span><i class="bi bi-square-fill text-warning me-1"></i>Ragu</span>
+            <span><i class="bi bi-square-fill me-1" style="color: var(--primary-color);"></i>Dijawab</span>
+            <span><i class="bi bi-square-fill me-1" style="color: var(--gold-color);"></i>Ragu</span>
             <span><i class="bi bi-square border me-1"></i>Kosong</span>
           </div>
 
@@ -558,9 +674,9 @@
   <section id="section-hasil" class="container py-4 d-none">
     <div class="row justify-content-center my-3">
       <div class="col-12 col-md-8 col-lg-6 text-center">
-        <div class="card-modern p-4 p-md-5">
-          <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:80px; height:80px;">
-            <i class="bi bi-patch-check-fill display-4"></i>
+        <div class="card-modern hero-login-card p-4 p-md-5">
+          <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width:84px; height:84px; background: var(--primary-light); color: var(--primary-color); border: 2px solid var(--gold-color);">
+            <i class="bi bi-trophy-fill display-4 text-warning"></i>
           </div>
           <h3 class="fw-extrabold mb-1">Alhamdulillah, Ujian Selesai!</h3>
           <p class="text-muted small mb-4">Lembar jawaban Anda telah terekam aman di server JSIT Lampung.</p>
@@ -569,7 +685,7 @@
             <span class="text-muted small fw-bold d-block mb-1">SKOR AKHIR ANDA</span>
             <h1 id="detailNilai" class="display-2 fw-extrabold mb-2" style="color:var(--primary-color)">0</h1>
             <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
-              <span class="badge bg-success fs-6 px-3 py-2 rounded-pill"><i class="bi bi-check-lg me-1"></i>Benar: <b id="detailBenar">0</b></span>
+              <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill"><i class="bi bi-check-lg me-1"></i>Benar: <b id="detailBenar">0</b></span>
               <span class="badge bg-danger fs-6 px-3 py-2 rounded-pill"><i class="bi bi-x-lg me-1"></i>Salah: <b id="detailSalah">0</b></span>
             </div>
           </div>
@@ -578,7 +694,7 @@
             <i class="bi bi-info-circle-fill me-1"></i> Nilai ujian akan diumumkan secara resmi oleh panitia / pengawas.
           </div>
 
-          <button class="btn btn-outline-primary fw-bold px-4 py-2 mt-3 rounded-pill" onclick="location.reload()">
+          <button class="btn btn-emerald-gold fw-bold px-4 py-2 mt-3 rounded-pill" onclick="location.reload()">
             <i class="bi bi-house-door-fill me-1"></i> Kembali ke Beranda
           </button>
         </div>
@@ -594,7 +710,7 @@
     <aside id="guruSidebar" class="guru-sidebar">
       <div class="sidebar-header">
         <div class="d-flex align-items-center gap-2 sidebar-header-title">
-          <i class="bi bi-shield-check fs-5 text-warning"></i>
+          <i class="bi bi-mortarboard-fill fs-5 text-warning"></i>
           <span class="fw-bold text-white fs-6">Admin JSIT Lampung</span>
         </div>
         <button class="btn btn-sm text-white-50 p-0 border-0" onclick="toggleGuruSidebar()">
@@ -638,29 +754,29 @@
                 <span class="text-muted small fw-bold d-block">TOTAL PESERTA</span>
                 <h2 id="statTotal" class="fw-extrabold mb-0 mt-1" style="color:var(--primary-color)">0</h2>
               </div>
-              <div class="stat-icon bg-primary-subtle text-primary">
+              <div class="stat-icon" style="background: var(--primary-light); color: var(--primary-color);">
                 <i class="bi bi-people-fill"></i>
               </div>
             </div>
           </div>
           <div class="col-12 col-sm-4">
-            <div class="stat-card shadow-sm">
+            <div class="stat-card shadow-sm" style="border-left-color: var(--gold-color);">
               <div>
                 <span class="text-muted small fw-bold d-block">RATA-RATA SKOR</span>
-                <h2 id="statAvg" class="fw-extrabold mb-0 mt-1 text-success">0</h2>
+                <h2 id="statAvg" class="fw-extrabold mb-0 mt-1" style="color: var(--gold-color);">0</h2>
               </div>
-              <div class="stat-icon bg-success-subtle text-success">
+              <div class="stat-icon" style="background: var(--gold-light); color: var(--gold-color);">
                 <i class="bi bi-graph-up-arrow"></i>
               </div>
             </div>
           </div>
           <div class="col-12 col-sm-4">
-            <div class="stat-card shadow-sm">
+            <div class="stat-card shadow-sm" style="border-left-color: #0284c7;">
               <div>
                 <span class="text-muted small fw-bold d-block">NILAI TERTINGGI</span>
-                <h2 id="statMax" class="fw-extrabold mb-0 mt-1 text-warning">0</h2>
+                <h2 id="statMax" class="fw-extrabold mb-0 mt-1 text-info">0</h2>
               </div>
-              <div class="stat-icon bg-warning-subtle text-warning">
+              <div class="stat-icon bg-info-subtle text-info">
                 <i class="bi bi-trophy-fill"></i>
               </div>
             </div>
@@ -675,7 +791,7 @@
             </div>
             <div class="d-flex gap-2 flex-wrap">
               <button class="btn btn-warning btn-sm fw-bold text-dark" onclick="prosesArsipNilai()"><i class="bi bi-archive me-1"></i> Arsipkan</button>
-              <button class="btn btn-success btn-sm fw-bold" onclick="exportTableToCSV('tabelNilaiGuru', 'Rekap_Nilai_JSIT_Lampung.csv')"><i class="bi bi-file-earmark-excel me-1"></i> Export CSV</button>
+              <button class="btn btn-primary btn-sm fw-bold" onclick="exportTableToCSV('tabelNilaiGuru', 'Rekap_Nilai_JSIT_Lampung.csv')"><i class="bi bi-file-earmark-excel me-1"></i> Export CSV</button>
               <button class="btn btn-danger btn-sm fw-bold" onclick="konfirmasiResetNilai()"><i class="bi bi-trash3 me-1"></i> Reset Semua</button>
             </div>
           </div>
@@ -715,8 +831,8 @@
               <p class="text-muted small mb-0">Tambah soal manual, import massal dari Word (.docx), atau kelola status soal aktif.</p>
             </div>
             <div class="d-flex gap-2 align-items-center flex-wrap">
-              <button class="btn btn-success btn-sm fw-bold" onclick="bukaModalTambahSoal()">
-                <i class="bi bi-plus-circle-fill me-1"></i> Tambah Soal Baru
+              <button class="btn btn-emerald-gold btn-sm fw-bold" onclick="bukaModalTambahSoal()">
+                <i class="bi bi-plus-circle-fill me-1 text-warning"></i> Tambah Soal Baru
               </button>
 
               <button class="btn btn-primary btn-sm fw-bold" onclick="bukaModalImportWord()">
@@ -741,7 +857,7 @@
 
         <!-- ARSIP PAKET SOAL -->
         <div class="card-modern p-3 p-md-4 mb-4">
-          <h6 class="fw-bold mb-3 text-warning"><i class="bi bi-folder2-open me-2"></i>Arsip Paket Soal Tersimpan</h6>
+          <h6 class="fw-bold mb-3" style="color: var(--gold-color);"><i class="bi bi-folder2-open me-2"></i>Arsip Paket Soal Tersimpan</h6>
           <div class="table-responsive">
             <table class="table table-bordered table-hover align-middle small mb-0">
               <thead class="table-light">
@@ -812,10 +928,10 @@
             <div class="setting-card">
               <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div>
-                  <h6 class="fw-bold mb-1"><i class="bi bi-palette-fill me-2 text-primary"></i>Warna Identitas Tema</h6>
-                  <p class="text-muted small mb-0">Default hijau zamrud JSIT Indonesia (#047857).</p>
+                  <h6 class="fw-bold mb-1"><i class="bi bi-palette-fill me-2 text-primary"></i>Warna Identitas Tema (Emerald Blue)</h6>
+                  <p class="text-muted small mb-0">Default Emerald Blue JSIT Indonesia (#0369a1).</p>
                 </div>
-                <input type="color" id="cfgThemeColor" class="form-control form-control-color" value="#047857">
+                <input type="color" id="cfgThemeColor" class="form-control form-control-color" value="#0369a1">
               </div>
             </div>
 
@@ -860,7 +976,7 @@
               <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0">
                 <div>
                   <label class="form-check-label fw-bold small d-block" for="cfgAcakJawaban">
-                    <i class="bi bi-arrow-repeat me-2 text-success"></i>Acak Posisi Pilihan Jawaban (A/B/C/D)
+                    <i class="bi bi-arrow-repeat me-2 text-warning"></i>Acak Posisi Pilihan Jawaban (A/B/C/D)
                   </label>
                   <span class="text-muted small">Letak opsi jawaban diacak otomatis untuk mencegah menyontek.</span>
                 </div>
@@ -893,8 +1009,8 @@
               </div>
             </div>
 
-            <button type="submit" class="btn text-white fw-bold px-4 py-2 mt-2 rounded-3 shadow-sm" style="background:var(--primary-color)">
-              <i class="bi bi-check2-circle me-1"></i> Simpan Semua Pengaturan
+            <button type="submit" class="btn btn-emerald-gold fw-bold px-4 py-2 mt-2 rounded-3 shadow-sm">
+              <i class="bi bi-check2-circle me-1 text-warning"></i> Simpan Semua Pengaturan
             </button>
           </form>
         </div>
@@ -922,7 +1038,7 @@
           <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2 flex-wrap gap-2">
             <button class="btn btn-outline-secondary btn-sm fw-bold" onclick="kembaliKeDaftarSesiArsip()"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
             <h6 class="fw-bold text-primary mb-0" id="titleSesiArsipAktif">Detail Arsip</h6>
-            <button class="btn btn-success btn-sm fw-bold" onclick="exportTableToCSV('tabelDetailPesertaArsip', 'Arsip_Nilai_JSIT.csv')"><i class="bi bi-download me-1"></i> Unduh CSV</button>
+            <button class="btn btn-primary btn-sm fw-bold" onclick="exportTableToCSV('tabelDetailPesertaArsip', 'Arsip_Nilai_JSIT.csv')"><i class="bi bi-download me-1"></i> Unduh CSV</button>
           </div>
           <div class="table-responsive">
             <table class="table table-bordered table-hover align-middle small" id="tabelDetailPesertaArsip">
@@ -946,8 +1062,8 @@
 <div class="modal fade" id="modalEditSoal" tabindex="-1">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content border-0 shadow-lg rounded-4">
-      <div class="modal-header text-white" style="background:var(--primary-color)">
-        <h6 class="modal-title fw-bold text-white" id="titleModalEditSoal">Edit Soal</h6>
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary-color)); border-bottom: 2px solid var(--gold-bright);">
+        <h6 class="modal-title fw-bold text-white" id="titleModalEditSoal"><i class="bi bi-pencil-square me-2 text-warning"></i>Edit Soal</h6>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
@@ -975,7 +1091,7 @@
 
           <div class="d-flex justify-content-end gap-2 mt-4">
             <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Batal</button>
-            <button type="submit" class="btn text-white fw-bold px-4" style="background:var(--primary-color)">Simpan Soal</button>
+            <button type="submit" class="btn btn-emerald-gold fw-bold px-4">Simpan Soal</button>
           </div>
         </form>
       </div>
@@ -987,8 +1103,8 @@
 <div class="modal fade" id="modalLogin" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content border-0 shadow-lg rounded-4">
-      <div class="modal-header text-white" style="background:var(--primary-color)">
-        <h6 class="modal-title fw-bold text-white"><i class="bi bi-shield-lock-fill me-1"></i> Akses Panel Admin</h6>
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary-color)); border-bottom: 2px solid var(--gold-bright);">
+        <h6 class="modal-title fw-bold text-white"><i class="bi bi-shield-lock-fill me-1 text-warning"></i> Akses Panel Admin</h6>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
@@ -997,7 +1113,7 @@
             <label class="form-label small fw-bold">Kata Sandi Panitia / Guru</label>
             <input type="password" id="loginPass" class="form-control" required placeholder="Masukkan password">
           </div>
-          <button type="submit" class="btn text-white w-100 fw-bold rounded-3" style="background:var(--primary-color)">Masuk Dashboard</button>
+          <button type="submit" class="btn btn-emerald-gold w-100 fw-bold rounded-3">Masuk Dashboard</button>
         </form>
       </div>
     </div>
@@ -1008,8 +1124,8 @@
 <div class="modal fade" id="modalImportWord" tabindex="-1">
   <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content border-0 shadow-lg rounded-4">
-      <div class="modal-header text-white" style="background:var(--primary-color)">
-        <h6 class="modal-title fw-bold text-white"><i class="bi bi-file-earmark-word-fill me-2"></i>Import Soal Massal dari Word (.docx)</h6>
+      <div class="modal-header text-white" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary-color)); border-bottom: 2px solid var(--gold-bright);">
+        <h6 class="modal-title fw-bold text-white"><i class="bi bi-file-earmark-word-fill me-2 text-warning"></i>Import Soal Massal dari Word (.docx)</h6>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
@@ -1021,7 +1137,7 @@
           <input type="file" id="fileWordInput" class="form-control" accept=".docx" onchange="prosesFileWord(this)">
         </div>
         <div id="previewWordBox" class="d-none">
-          <h6 class="fw-bold text-success mb-2"><i class="bi bi-check-circle-fill me-1"></i>Berhasil Membaca: <span id="countWord">0</span> Soal</h6>
+          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-check-circle-fill me-1"></i>Berhasil Membaca: <span id="countWord">0</span> Soal</h6>
           <div class="table-responsive border rounded p-2" style="max-height:320px;">
             <table class="table table-sm table-hover align-middle mb-0 small">
               <thead class="table-light">
@@ -1034,8 +1150,8 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-        <button type="button" id="btnUploadWord" class="btn btn-success fw-bold d-none" onclick="simpanSoalWordToFirebase()">
-          <i class="bi bi-cloud-upload-fill me-1"></i> Unggah ke Firebase
+        <button type="button" id="btnUploadWord" class="btn btn-emerald-gold fw-bold d-none" onclick="simpanSoalWordToFirebase()">
+          <i class="bi bi-cloud-upload-fill me-1 text-warning"></i> Unggah ke Firebase
         </button>
       </div>
     </div>
@@ -1097,7 +1213,7 @@
     tampilHasil: true,
     batasiSatu: false,
     toleransiTab: 3,
-    themeColor: "#047857",
+    themeColor: "#0369a1",
     statusUjian: true
   };
 
@@ -1153,14 +1269,12 @@
 
   // INISIALISASI HALAMAN
   document.addEventListener("DOMContentLoaded", function () {
-    // Load tema tersimpan
     const savedTheme = localStorage.getItem('cbt_jsit_theme');
     if (savedTheme) {
       document.documentElement.setAttribute('data-bs-theme', savedTheme);
       document.getElementById('iconTheme').className = savedTheme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
     }
 
-    // Generate form opsi A-D di modal edit
     renderFormOpsiModal();
 
     modalLoginObj = new bootstrap.Modal(document.getElementById('modalLogin'));
@@ -1189,10 +1303,12 @@
         document.getElementById('cfgBatasiSatu').checked = globalConfig.batasiSatu;
         document.getElementById('cfgToleransiTab').value = globalConfig.toleransiTab || 3;
 
-        if (globalConfig.themeColor) {
-          document.getElementById('cfgThemeColor').value = globalConfig.themeColor;
-          document.documentElement.style.setProperty('--primary-color', globalConfig.themeColor);
-        }
+        // Jika warna lama masih hijau default (#047857 / #4338ca), pakai Emerald Blue baru (#0369a1)
+        const activeTheme = (!globalConfig.themeColor || globalConfig.themeColor === "#047857" || globalConfig.themeColor === "#4338ca")
+          ? "#0369a1"
+          : globalConfig.themeColor;
+        document.getElementById('cfgThemeColor').value = activeTheme;
+        document.documentElement.style.setProperty('--primary-color', activeTheme);
 
         // Status Ujian Buka/Tutup
         const isOpen = globalConfig.statusUjian !== false;
@@ -1227,7 +1343,7 @@
             <td class="text-center"><span class="badge bg-info text-dark">${p.soal ? p.soal.length : 0} Soal</span></td>
             <td>${p.tglDiarsipkan}</td>
             <td class="text-center">
-              <button class="btn btn-success btn-sm fw-bold" onclick="pulihkanBankSoal('${k}')"><i class="bi bi-arrow-counterclockwise me-1"></i> Pulihkan</button>
+              <button class="btn btn-primary btn-sm fw-bold" onclick="pulihkanBankSoal('${k}')"><i class="bi bi-arrow-counterclockwise me-1"></i> Pulihkan</button>
             </td>
           </tr>`;
         });
@@ -1264,7 +1380,7 @@
           <input type="file" id="fileOpt${h}" class="form-control form-control-sm" accept="image/*" onchange="previewUploadOpsiImg(this, 'previewOpt${h}')">
           <div id="previewOpt${h}Box" class="mt-2 d-none">
             <img id="previewOpt${h}" src="" alt="Opsi ${h}" class="rounded border" style="max-height: 75px;">
-            <button type="button" class="btn btn-xs btn-outline-danger btn-sm ms-2" onclick="hapusGambarOpsi('${h}')">Hapus</button>
+            <button type="button" class="btn btn-outline-danger btn-sm ms-2" onclick="hapusGambarOpsi('${h}')">Hapus</button>
           </div>
         </div>
       </div>`;
@@ -1290,7 +1406,6 @@
     const nama = document.getElementById('namaSiswa').value.trim();
     const kelas = document.getElementById('kelasSiswa').value.trim();
 
-    // Cek Batasi 1 Kali Mengerjakan
     if (globalConfig.batasiSatu) {
       Swal.fire({ title: 'Memeriksa data peserta...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       const snap = await db.ref('hasil_ujian').once('value');
@@ -1312,22 +1427,18 @@
       }
     }
 
-    // Siapkan Soal Aktif
     let soalTersedia = JSON.parse(JSON.stringify(bankSoal.filter(s => s.isAktif !== false)));
     if (soalTersedia.length === 0) {
       Swal.fire({ icon: 'warning', title: 'Soal Belum Tersedia', text: 'Belum ada butir soal aktif di database.' });
       return;
     }
 
-    // Beri nomor asli untuk keperluan analisis butir soal
     soalTersedia.forEach((s, idx) => { s.nomorAsli = idx + 1; });
 
-    // Acak Urutan Soal jika aktif
     if (globalConfig.acakSoal) {
       soalTersedia.sort(() => Math.random() - 0.5);
     }
 
-    // Acak Pilihan Jawaban jika aktif
     if (globalConfig.acakJawaban) {
       soalTersedia.forEach(s => {
         let gabungan = s.pilihan.map((teks, i) => ({
@@ -1346,7 +1457,6 @@
     jawabanSiswa = new Array(activeExamSoal.length).fill(null);
     raguSiswa = new Array(activeExamSoal.length).fill(false);
 
-    // Cek Auto-Save Recovery jika nama & kelas sama
     const backupKey = `cbt_backup_${nama.toLowerCase()}_${kelas.toLowerCase()}`;
     const savedProgress = localStorage.getItem(backupKey);
     if (savedProgress) {
@@ -1385,12 +1495,10 @@
     document.getElementById('noSoalTitle').innerText = idx + 1;
     document.getElementById('soalContainer').innerText = soalObj.soal;
 
-    // Status Ragu-ragu
     const badgeRagu = document.getElementById('badgeRaguStatus');
     if (raguSiswa[idx]) badgeRagu.classList.remove('d-none');
     else badgeRagu.classList.add('d-none');
 
-    // Gambar Soal
     const imgContainer = document.getElementById('soalImgContainer');
     const soalImg = document.getElementById('soalImg');
     if (soalObj.imageBase64) {
@@ -1400,7 +1508,6 @@
       imgContainer.classList.add('d-none');
     }
 
-    // Opsi Pilihan
     let html = '';
     soalObj.pilihan.forEach((p, pIdx) => {
       let sel = jawabanSiswa[idx] === pIdx ? 'selected' : '';
@@ -1530,7 +1637,7 @@
       html: `Pastikan semua jawaban sudah sesuai.${pesanTambahan}`,
       icon: 'question',
       showCancelButton: true,
-      confirmButtonColor: '#047857',
+      confirmButtonColor: '#0369a1',
       cancelButtonColor: '#64748b',
       confirmButtonText: 'Ya, Kirim Sekarang',
       cancelButtonText: 'Periksa Lagi'
@@ -1549,7 +1656,6 @@
     let nama = document.getElementById('namaSiswa').value.trim();
     let kelas = document.getElementById('kelasSiswa').value.trim();
 
-    // Hapus backup lokal
     localStorage.removeItem(`cbt_backup_${nama.toLowerCase()}_${kelas.toLowerCase()}`);
 
     let benar = 0;
@@ -1680,7 +1786,7 @@
             <td class="fw-bold">${item.nama}</td>
             <td>${item.kelas}</td>
             <td class="text-muted">${item.waktu}</td>
-            <td class="text-success fw-bold">${item.benar}</td>
+            <td class="text-primary fw-bold">${item.benar}</td>
             <td><span class="badge ${item.pelanggaran && item.pelanggaran !== '0 Kali' ? 'bg-danger' : 'bg-secondary'}">${item.pelanggaran || '0 Kali'}</span></td>
             <td class="fw-extrabold text-primary fs-6">${item.nilai}</td>
             <td class="text-center">
@@ -1775,14 +1881,14 @@
       item.pilihan.forEach((p, pIdx) => {
         let isBenar = pIdx === item.kunci;
         let optImgHtml = (item.pilihanImg && item.pilihanImg[pIdx]) ? `<div class="mt-1"><img src="${item.pilihanImg[pIdx]}" style="max-height:70px" class="rounded border"></div>` : '';
-        optionsHtml += `<div class="small mb-1 ${isBenar ? 'text-success fw-bold' : 'text-muted'}">
-          ${String.fromCharCode(65 + pIdx)}. ${p} ${isBenar ? '<span class="badge bg-success ms-1">Kunci</span>' : ''}
+        optionsHtml += `<div class="small mb-1 ${isBenar ? 'text-primary fw-bold' : 'text-muted'}">
+          ${String.fromCharCode(65 + pIdx)}. ${p} ${isBenar ? '<span class="badge bg-warning text-dark ms-1">Kunci</span>' : ''}
           ${optImgHtml}
         </div>`;
       });
 
       let statusBadge = (item.isAktif !== false)
-        ? `<span class="badge bg-success me-2">AKTIF</span>`
+        ? `<span class="badge bg-primary me-2">AKTIF</span>`
         : `<span class="badge bg-secondary me-2">NONAKTIF</span>`;
 
       html += `
@@ -1819,7 +1925,7 @@
 
   function bukaModalTambahSoal() {
     document.getElementById('editSoalIndex').value = "-1";
-    document.getElementById('titleModalEditSoal').innerText = "Tambah Butir Soal Baru";
+    document.getElementById('titleModalEditSoal').innerHTML = `<i class="bi bi-plus-circle me-2 text-warning"></i>Tambah Butir Soal Baru`;
     document.getElementById('editTeksSoal').value = "";
     tempEditImgSoal = null;
     tempEditImgOpt = [null, null, null, null];
@@ -1836,7 +1942,7 @@
   function bukaModalEditSoal(idx) {
     let item = bankSoal[idx];
     document.getElementById('editSoalIndex').value = idx;
-    document.getElementById('titleModalEditSoal').innerText = `Edit Soal No. ${idx + 1}`;
+    document.getElementById('titleModalEditSoal').innerHTML = `<i class="bi bi-pencil-square me-2 text-warning"></i>Edit Soal No. ${idx + 1}`;
     document.getElementById('editTeksSoal').value = item.soal;
 
     tempEditImgSoal = item.imageBase64 || null;
@@ -2047,7 +2153,7 @@
           <td>${s.label}</td>
           <td class="fw-bold">${item.nama}</td>
           <td>${item.kelas}</td>
-          <td class="fw-bold text-success">${item.nilai}</td>
+          <td class="fw-bold text-primary">${item.nilai}</td>
           <td>${item.benar}</td>
           <td>${item.waktu}</td>
           <td>${item.pelanggaran || '0 Kali'}</td>
@@ -2084,7 +2190,7 @@
         if (itemS) {
           if (itemS.isCorrect) {
             statMap[i].benar++;
-            bodyHtml += `<td class="table-success text-success fw-bold">✓</td>`;
+            bodyHtml += `<td class="table-primary text-primary fw-bold">✓</td>`;
           } else {
             statMap[i].salah++;
             bodyHtml += `<td class="table-danger text-danger fw-bold">✗</td>`;
@@ -2101,12 +2207,12 @@
     for (let i = 1; i <= maxSoal; i++) {
       let tot = statMap[i].benar + statMap[i].salah;
       let pct = tot > 0 ? Math.round((statMap[i].benar / tot) * 100) : 0;
-      let kat = pct >= 70 ? '<span class="badge bg-success">Mudah</span>' : (pct >= 40 ? '<span class="badge bg-warning text-dark">Sedang</span>' : '<span class="badge bg-danger">Sukar</span>');
+      let kat = pct >= 70 ? '<span class="badge bg-primary">Mudah</span>' : (pct >= 40 ? '<span class="badge bg-warning text-dark">Sedang</span>' : '<span class="badge bg-danger">Sukar</span>');
       statHtml += `<tr>
         <td class="fw-bold text-center">Butir Soal ${i}</td>
-        <td class="text-center text-success fw-bold">${statMap[i].benar}</td>
+        <td class="text-center text-primary fw-bold">${statMap[i].benar}</td>
         <td class="text-center text-danger fw-bold">${statMap[i].salah}</td>
-        <td><div class="progress" style="height:18px"><div class="progress-bar bg-success fw-bold" style="width:${pct}%">${pct}%</div></div></td>
+        <td><div class="progress" style="height:18px"><div class="progress-bar fw-bold" style="width:${pct}%; background: var(--primary-color);">${pct}%</div></div></td>
         <td class="text-center">${kat}</td>
       </tr>`;
     }
@@ -2169,7 +2275,7 @@
             <td>${item.soal}</td>
             <td>${imgPrev}</td>
             <td>${pilStr}</td>
-            <td class="fw-bold text-success">${String.fromCharCode(65 + item.kunci)}</td>
+            <td class="fw-bold text-primary">${String.fromCharCode(65 + item.kunci)}</td>
           </tr>`;
         });
         document.getElementById('bodyPreviewWord').innerHTML = prevHtml;
